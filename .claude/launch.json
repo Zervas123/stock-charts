@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "stock-charts",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "powershell.exe -ExecutionPolicy Bypass -File Z:\\Home_network\\CODING_PROJECTS\\stock-charts\\serve.ps1"],
+      "port": 4000
+    }
+  ]
+}

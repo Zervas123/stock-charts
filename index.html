@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Stock Charts</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <span class="header-dot live"></span>
+      <span class="app-title">LIVE STOCK CHARTS</span>
+    </div>
+  </header>
+
+  <!-- Controls Bar: Stock Search + Time Range Selector -->
+  <div class="controls-bar">
+    <div class="search-wrapper" id="search-container">
+      <span class="search-icon">&#128269;</span>
+      <input
+        type="text"
+        id="search-input"
+        class="search-input"
+        placeholder="Add a stock…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search stocks"
+        aria-autocomplete="list"
+        aria-controls="search-dropdown"
+        aria-expanded="false"
+      >
+      <ul id="search-dropdown" class="search-dropdown hidden" role="listbox" aria-label="Stock suggestions"></ul>
+    </div>
+
+    <div class="range-buttons" role="group" aria-label="Time range selection">
+      <button class="range-btn active" data-range="1D">1D</button>
+      <button class="range-btn" data-range="1W">1W</button>
+      <button class="range-btn" data-range="1M">1M</button>
+      <button class="range-btn" data-range="3M">3M</button>
+      <button class="range-btn" data-range="6M">6M</button>
+      <button class="range-btn" data-range="1Y">1Y</button>
+    </div>
+  </div>
+
+  <!-- Error Banner -->
+  <div id="error-banner" class="error-banner hidden" role="alert">
+    <span class="error-icon">&#9888;</span>
+    <span id="error-message" class="error-message"></span>
+    <button id="error-dismiss" class="error-dismiss" aria-label="Dismiss error">&#x2715;</button>
+  </div>
+
+  <!-- Multi-stock chart grid — panels injected here by JS -->
+  <div id="charts-grid" class="charts-grid"></div>
+
+  <!-- Status Bar -->
+  <footer class="status-bar">
+    <span class="status-left">
+      <span id="last-updated">Not yet loaded</span>
+    </span>
+    <span class="status-right">
+      <span id="next-refresh-display">--</span>
+    </span>
+  </footer>
+
+  <!-- Scripts: load order is critical -->
+  <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="stocks.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

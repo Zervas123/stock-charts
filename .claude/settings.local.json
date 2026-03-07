@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Preview__preview_start",
+      "Bash(node --version)",
+      "Bash(npx --version)",
+      "Bash(where python3)",
+      "Bash(where python)",
+      "Bash(where node)",
+      "Bash(powershell.exe -ExecutionPolicy Bypass -Command \"cd ''Z:\\\\Home_network\\\\CODING_PROJECTS\\\\stock-charts''; $root=''Z:\\\\Home_network\\\\CODING_PROJECTS\\\\stock-charts''; $port=4000; $listener=New-Object System.Net.HttpListener; $listener.Prefixes.Add\\(''http://localhost:4000/''\\); $listener.Start\\(\\); Write-Host ''Started''; $listener.Stop\\(\\)\")",
+      "Bash(powershell.exe -Command \"Get-NetTCPConnection -LocalPort 4000 -State Listen | Select-Object -ExpandProperty OwningProcess\")",
+      "Bash(powershell.exe -Command \"Get-Process -Id 4 | Select-Object Name, Id\")",
+      "Bash(powershell.exe -Command \"netstat -ano | findstr :4000\")",
+      "Bash(powershell.exe -Command \"Get-Process powershell | Select-Object Id, MainWindowTitle, CPU\")",
+      "Bash(powershell.exe -Command \"Stop-Process -Id 24896, 37388 -Force\")",
+      "Bash(curl -s \"http://localhost:4000/proxy?url=https%3A%2F%2Fquery1.finance.yahoo.com%2Fv8%2Ffinance%2Fchart%2FAAPL%3Finterval%3D5m%26range%3D1d\")",
+      "Bash(powershell.exe -Command \"Stop-Process -Id 33880 -Force -ErrorAction SilentlyContinue; Get-Process powershell -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue\")",
+      "Bash(powershell.exe -Command \"Get-Process powershell | Select-Object Id, CPU, StartTime\")"
+    ]
+  }
+}
