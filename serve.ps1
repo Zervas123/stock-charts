@@ -36,6 +36,30 @@ try {
 
     $urlPath = $req.Url.LocalPath
 
+    # ── World News RSS route ──────────────────────────────────
+    if ($urlPath -eq '/news') {
+      try {
+        $newsUrl = 'https://feeds.bbci.co.uk/news/world/rss.xml'
+        $wc = New-Object System.Net.WebClient
+        $wc.Headers.Add('User-Agent',
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36')
+        $wc.Headers.Add('Accept', 'application/rss+xml, application/xml, text/xml, */*')
+        $bytes = $wc.DownloadData($newsUrl)
+        $resp.ContentType = 'text/xml; charset=utf-8'
+        $resp.Headers.Add('Access-Control-Allow-Origin', '*')
+        $resp.StatusCode = 200
+        $resp.ContentLength64 = $bytes.Length
+        $resp.OutputStream.Write($bytes, 0, $bytes.Length)
+      } catch {
+        $resp.StatusCode = 502
+        $msg = [System.Text.Encoding]::UTF8.GetBytes("News fetch error: $_")
+        $resp.OutputStream.Write($msg, 0, $msg.Length)
+      }
+      $resp.OutputStream.Close()
+      continue
+    }
+    # ─────────────────────────────────────────────────────────
+
     # ── Yahoo Finance proxy route ─────────────────────────────
     if ($urlPath -eq '/proxy') {
       $targetUrl  = $req.QueryString['url']

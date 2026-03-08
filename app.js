@@ -583,9 +583,89 @@ class StockApp {
 }
 
 // ============================================================
+//  News Ticker
+// ============================================================
+
+const NEWS_REFRESH_MS = 5 * 60 * 1000; // 5 minutes
+
+class NewsTicker {
+  constructor() {
+    this.articles      = [];
+    this.refreshTimer  = null;
+    this.track         = document.getElementById('news-track');
+    this.sourceLabel   = document.getElementById('news-source');
+  }
+
+  async init() {
+    await this._refresh();
+    this.refreshTimer = setInterval(() => this._refresh(), NEWS_REFRESH_MS);
+  }
+
+  async _refresh() {
+    try {
+      const res = await fetch('/news');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+
+      const parser = new DOMParser();
+      const xml    = parser.parseFromString(text, 'text/xml');
+      const items  = xml.querySelectorAll('item');
+
+      this.articles = [];
+      items.forEach(item => {
+        const title = item.querySelector('title')?.textContent?.trim();
+        // BBC RSS: <link> text content holds the URL
+        let url = item.querySelector('guid')?.textContent?.trim() || '#';
+        const linkEl = item.querySelector('link');
+        if (linkEl) {
+          const linkText = linkEl.textContent?.trim();
+          if (linkText && linkText.startsWith('http')) url = linkText;
+        }
+        if (title && title !== 'BBC News - World') {
+          this.articles.push({ title, url });
+        }
+      });
+
+      if (this.articles.length > 0) {
+        this._render();
+        this._updateSource();
+      }
+    } catch (e) {
+      console.warn('News fetch failed:', e);
+    }
+  }
+
+  _render() {
+    const makeItem = ({ title, url }) =>
+      `<a href="${url}" target="_blank" rel="noopener noreferrer" class="ticker-item">${title}</a><span class="ticker-sep" aria-hidden="true">◆</span>`;
+
+    const half = this.articles.map(makeItem).join('');
+    // Duplicate content so the loop is seamless
+    this.track.innerHTML = half + half;
+
+    // Scale animation speed to total content length (~0.35s per char, min 60s)
+    const totalChars = this.articles.reduce((s, a) => s + a.title.length, 0);
+    const duration   = Math.max(60, Math.round(totalChars * 0.35));
+    this.track.style.animationDuration = `${duration}s`;
+    // Restart animation cleanly
+    this.track.style.animation = 'none';
+    void this.track.offsetWidth; // force reflow
+    this.track.style.animation = `ticker-scroll ${duration}s linear infinite`;
+  }
+
+  _updateSource() {
+    const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    this.sourceLabel.textContent = `BBC World · ${t}`;
+  }
+}
+
+// ============================================================
 //  Entry Point
 // ============================================================
 document.addEventListener('DOMContentLoaded', () => {
   window.app = new StockApp();
   window.app.init();
+
+  window.newsTicker = new NewsTicker();
+  window.newsTicker.init();
 });

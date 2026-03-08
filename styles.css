@@ -634,6 +634,105 @@ button {
 }
 
 
+/* --- News Ticker --- */
+.news-panel {
+  height: 44px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.news-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-blue);
+  white-space: nowrap;
+  border-right: 1px solid var(--border-color);
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.news-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+
+.news-ticker-wrap {
+  flex: 1;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  cursor: default;
+}
+
+.news-ticker-wrap:hover .news-track {
+  animation-play-state: paused;
+}
+
+.news-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: ticker-scroll 120s linear infinite;
+  will-change: transform;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.ticker-item {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0 6px;
+  transition: color 0.15s;
+}
+
+.ticker-item:hover {
+  color: var(--accent-blue);
+}
+
+.ticker-placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.ticker-sep {
+  color: var(--text-muted);
+  font-size: 8px;
+  padding: 0 10px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.news-source-label {
+  padding: 0 12px;
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  border-left: 1px solid var(--border-color);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+}
+
 /* --- Status Bar --- */
 .status-bar {
   height: 30px;
